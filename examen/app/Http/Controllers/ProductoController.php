@@ -27,7 +27,7 @@ class ProductoController extends Controller
         $datos = $request->validate([
             'codigo' => ['required', 'string', 'max:20', 'unique:productos,codigo'],
             'nombre' => ['required', 'string', 'max:100'],
-            'precio' => ['required', 'numeric', 'decimal:0,2', 'between:-99999999.99,99999999.99'],
+            'precio' => ['required', 'numeric', 'decimal:0,2', 'between:-999.99,999.99'],
             'stock' => ['required', 'integer', 'between:-2147483648,2147483647'],
         ]);
 
@@ -53,7 +53,7 @@ class ProductoController extends Controller
                 Rule::unique('productos', 'codigo')->ignore($producto),
             ],
             'nombre' => ['required', 'string', 'max:100'],
-            'precio' => ['required', 'numeric', 'decimal:0,2', 'between:-99999999.99,99999999.99'],
+            'precio' => ['required', 'numeric', 'decimal:0,2', 'between:-999.99,999.99'],
             'stock' => ['required', 'integer', 'between:-2147483648,2147483647'],
         ]);
 
@@ -64,5 +64,13 @@ class ProductoController extends Controller
         $producto->save();
 
         return response()->json($producto, 200);
+    }
+
+    public function destroy(int $id)
+    {
+        $producto = Producto::findOrFail($id);
+        $producto->delete();
+
+        return response()->noContent();
     }
 }
